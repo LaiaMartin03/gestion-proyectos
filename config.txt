@@ -1,0 +1,32 @@
+# 1. Clonar el repositorio
+git clone https://github.com/tu-usuario/tu-repo.git
+cd tu-repo
+
+# 2. Instalar dependencias PHP
+composer install
+
+# 3. Copiar el archivo de configuración
+cp .env.example .env
+
+# 4. Generar la clave de la aplicación
+php artisan key:generate
+
+# 5. Configurar la base de datos en .env
+# (editar el archivo .env con tu editor)
+DB_DATABASE=gestio_projectes
+DB_USERNAME=root
+DB_PASSWORD=
+
+# 6. Crear la base de datos (desde MySQL)
+mysql -u root -p -e "CREATE DATABASE gestio_projectes"
+
+# 7. Ejecutar migraciones y seeders
+php artisan migrate:fresh --seed
+
+# 8. Arrancar el servidor
+php artisan serve
+
+---------------------------------------------------------------------
+
+php artisan vendor:publish --provider="Laravel\Sanctum\SanctumServiceProvider"
+php artisan migrate:fresh --seed
